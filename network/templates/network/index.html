@@ -1,0 +1,30 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+    <div id="post-view">
+        
+    </div>
+
+    <div id="create-post">
+        <form class="create-form">
+            {% csrf_token %}
+            <textarea name="description" id="description" rows="5" placeholder="What's on your mind"></textarea>
+            <span class="description-error"></span>
+            <button type="submit" class="post-btn">Post</button>
+            <button class="post-discard-btn">Discard</button>
+        </form>
+    </div>
+
+    <div id="profile-view">
+
+    </div>
+
+    <div id="follow-view">
+
+    </div>
+
+    <div id="edit-view">
+        
+    </div>
+    <script src="https://kit.fontawesome.com/a7a306d694.js" crossorigin="anonymous"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "network/layout.html" %}
+{% load static %}
+{% block title %}
+    Verify Login
+{% endblock %}
+
+{% block body %}
+    <div class="login-verify">
+        <h1>Verify Here</h1>
+        <form action="{% url 'verify_login' %}" method="post" class="login-verify-form" method="post">
+            {% csrf_token %}
+            <div>
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" placeholder="Email" readonly value={{email}}>
+                <span class="email-error"></span>
+            </div>
+
+            <div>
+                <label for="code">Code</label>
+                <input type="number" name="code" id="code" placeholder="code" required>
+                <span class="code-error"></span>
+            </div>
+
+            <button type="submit">Verify</button>
+        </form>
+        {% if message %}
+            <span class="verify-error">{{message}}</span>
+        {% endif %}
+    </div>
+    <script src="{% static 'network/verifyLogin.js' %}"></script>
+{% endblock %}

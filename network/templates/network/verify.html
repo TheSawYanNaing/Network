@@ -1,0 +1,23 @@
+{% extends "network/layout.html" %}
+{% load static %}
+
+{% block title %}
+    Verify
+{% endblock %}
+
+{% block body %}
+    <div class="verification">
+        <h1>Verify Here</h1>
+        <form action="{% url 'verify' %}" class="verify-form" method="post">
+            {% csrf_token %}
+            <input type="number" name="verify" id="verify" placeholder="Verification Code">
+            <button type="submit">Verify</button>
+        </form>
+        {% if verification_error %}
+            <span class="verify-error">{{verification_error}}</span>
+        {% else %}
+            <span class="verify-error"></span>
+        {% endif %}
+    </div>
+    <script src="{% static 'network/verify.js' %}"></script>
+{% endblock %}

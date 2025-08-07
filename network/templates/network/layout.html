@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>{% block title %}Social Network{% endblock %}</title>
+        <link href="{% static 'network/styles.css' %}" rel="stylesheet">
+    </head>
+    <body>
+        <header id="header">
+            <div class="banner">
+                <svg fill="#0D80F2" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M352.57 128c-28.09 0-54.09 4.52-77.06 12.86l12.41-123.11C289 7.31 279.81-1.18 269.33.13 189.63 10.13 128 77.64 128 159.43c0 28.09 4.52 54.09 12.86 77.06L17.75 224.08C7.31 223-1.18 232.19.13 242.67c10 79.7 77.51 141.33 159.3 141.33 28.09 0 54.09-4.52 77.06-12.86l-12.41 123.11c-1.05 10.43 8.11 18.93 18.59 17.62 79.7-10 141.33-77.51 141.33-159.3 0-28.09-4.52-54.09-12.86-77.06l123.11 12.41c10.44 1.05 18.93-8.11 17.62-18.59-10-79.7-77.51-141.33-159.3-141.33zM256 288a32 32 0 1 1 32-32 32 32 0 0 1-32 32z"></path></g></svg>
+                <h1>Network</h1>
+            </div>
+
+            <div class="header-menu-container">
+                <nav class="header-navigation">
+                    <ul>
+                        <li><a href="{% url 'index' %}" id="post">All Posts</a></li>
+
+                        {% if request.user.is_authenticated %}
+                            <li class="follow-post-btn">Following</li>
+                            <li class="new-post-btn">New Post</li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                <nav class="header-auth-navigation">
+                    <ul>
+                        {% if request.user.is_authenticated %}
+                            <li><a href="{% url 'logout' %}">Logout</a></li>
+                        {% else %}
+                            <li><a href="{% url 'register' %}">Register</a></li>
+                            <li><a href="{% url 'login' %}">Login</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+
+
+            <div class="header-profile-menu">
+                {% if request.user.is_authenticated %}
+                <div class="header-profile">
+                    {% if request.user.image_url %}
+                        <img src={{request.user.image_url}} alt={{request.user.username}} />
+                    {% else %}
+                        <p>{{request.user.username}}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="menu-bar">
+                    <svg fill="#000000"  viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M172 445h656q19 0 33 13.5t14 33.5v16q0 20-14 33.5T828 555H172q-19 0-33-13.5T125 508v-16q0-20 14-33.5t33-13.5zm0-300h656q19 0 33 13.5t14 33.5v22q0 20-14 34t-33 14H172q-19 0-33-14t-14-34v-22q0-20 14-33.5t33-13.5zm0 593h656q19 0 33 14t14 34v22q0 20-14 33.5T828 855H172q-19 0-33-13.5T125 808v-22q0-20 14-34t33-14z"/></svg>
+                </div>
+            </div>
+            
+        </header>
+        {% block body %}
+
+        {% endblock %}
+        <script src="{% static 'network/script.js' %}"></script>
+    </body>
+</html>
