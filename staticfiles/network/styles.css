@@ -1,0 +1,850 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Vietnam Pro", sans-serif;
+}
+
+:root 
+{
+    --background : #F9F9F6;
+    --header : #fff;
+    --accent : #0D80F2;
+    --border : #CFDBE8;
+    --text : #0D141C;
+}
+
+body 
+{
+    background-color: var(--background);
+}
+
+#header .banner svg 
+{
+    width: 40px;
+}
+
+#header .menu-bar svg 
+{
+    width: 30px;
+}
+#header .banner h1 
+{
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+#header 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#header .banner 
+{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.header-navigation,
+.header-auth-navigation
+{
+    display: flex;
+    flex-flow: column;
+}
+
+.header-navigation ul li a,
+.header-auth-navigation ul li a,
+.header-navigation ul li
+{
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.header-navigation ul,
+.header-auth-navigation ul
+{
+    list-style: none;
+}
+
+.header-profile 
+{
+    font-size: 20px;
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: bold;
+}
+
+.header-profile img 
+{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+#header 
+{
+    position: relative;
+    background-color: var(--header);
+    box-shadow: 0px 0px 4px 2px var(--accent);
+    padding: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+}
+
+#header .header-menu-container.show
+{
+    width: 100%;
+    padding: 5px 10px;
+    border: 1px solid var(--accent);
+}
+
+#header .header-menu-container 
+{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 0%;
+    text-align: center;
+    background-color: var(--header);
+    transition: all 2s linear;
+    overflow: hidden;
+}
+
+.header-menu-container ul li a
+{   
+    display: inline-block;
+}
+
+.header-menu-container ul li a:hover,
+.header-menu-container ul li:hover
+{
+    color: var(--accent);
+}
+
+.header-profile-menu 
+{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#header .menu-bar 
+{
+    cursor: pointer;
+}
+
+.register, .login
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0;
+    transition: all 1.5s linear;
+}
+
+.register-form, .login-form
+{
+    width: 100%;
+}
+
+.register-form div,
+.login-form div
+{
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    margin: 15px 0px;
+    gap: 5px 0px;
+}
+
+.register-form input,
+.login-form input
+{
+    width: 100%;
+    padding: 5px 10px;
+    background-color: var(--header);
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 5px;
+}
+
+.register-form label,
+.login-form label 
+{
+    font-size: 14px;
+}
+
+.register-form input:focus,
+.login-form input:focus
+{
+    box-shadow: 0px 0px 4px 1px var(--border);
+}
+
+.register-form,
+.login-form
+{
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+}
+
+.register-form button ,
+.verify-form button,
+.login-form button
+{
+    width: 100px;
+    height: 30px;
+    border: none;
+    color: var(--background);
+    background-color: var(--accent);
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 1s linear;
+}
+
+.register-form button:hover,
+.verify-form button:hover,
+.login-form button:hover
+{
+    border: 1px solid var(--accent);
+    color: var(--text);
+    background-color: var(--background);
+}
+
+.register p,
+.login p
+{
+    text-align: left;
+    margin: 10px 0px;
+    color: var(--text);
+}
+
+.register p a,
+.login p a
+{
+    text-decoration: none;
+    color: var(--accent);
+}
+
+.register p a:hover,
+.login p a:hover
+{
+    text-decoration: underline;
+}
+
+.register-form span,
+.login-form span,
+.error
+{
+    color: red;
+    text-align: left;
+    font-size: 12px;
+}
+
+.verification 
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+.verification h1 
+{
+    text-align: center;
+    margin: 20px 0px;
+}
+
+.verification .verify-form 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.verify-form input 
+{
+    padding: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    border-radius: 5px;
+    outline: none;
+    width: 70%;
+    max-width: 250px;
+}
+
+.verify-form input:focus 
+{
+    box-shadow: 0px 0px 4px 1px var(--border);
+}
+
+.verify-error
+{
+    color: red;
+}
+
+.login p.forget
+{
+    color: red;
+}
+
+.forget-password 
+{
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.login-verify 
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+    max-width: 300px;
+    opacity: 0;
+    transition: all 1s linear;
+}
+
+.login-verify-form 
+{
+    width: 100%;
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.login-verify-form div 
+{
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+}
+
+.login-verify h1 
+{
+    margin: 20px 0px;
+}
+
+.login-verify input 
+{
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    outline: none;
+    width: 100%;
+    border-radius: 10px;
+}
+
+
+.login-verify input:focus
+{
+    box-shadow: 0px 0px 3px 1px var(--border);
+}
+
+.login-verify button 
+{
+    padding: 5px;
+    background-color: var(--accent);
+    border: none;
+    color: var(--background);
+    border-radius: 5px;
+    width: 100px;
+    transition: all 0.5s linear;
+    cursor: pointer;
+}
+
+.login-verify button:hover 
+{
+    border: 1px solid var(--accent);
+    color: var(--text);
+    background-color: var(--background);
+}
+
+.login-verify span 
+{
+    color: red;
+}
+
+
+.make-post 
+{
+    display: flex;
+    align-items: center;
+}
+
+.make-post img
+{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.make-post button 
+{
+    width: 80%;
+}
+
+.create-form 
+{
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.create-form textarea 
+{
+    width: 100%;
+    resize: vertical;
+    outline: none;
+    border: 1px solid var(--border);
+    margin: 10px 0px;
+    padding: 10px;
+}
+
+.create-form textarea:focus 
+{
+    box-shadow: 0px 0px 3px 1px var(--border);
+}
+
+.create-form button 
+{
+    display: inline-block;
+    width: 100px;
+    background-color: var(--accent);
+    color: var(--background);
+    border: none;
+    transition: all 0.3s linear;
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.description-error 
+{
+    color: red;
+}
+
+.create-form button:hover 
+{
+    background-color: var(--background);
+    border: 1px solid var(--accent);
+    color: var(--text);
+}
+
+.post 
+{
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.profile 
+{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.profile h3 
+{
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.4s linear;
+}
+
+.profile h3:hover 
+{
+    color: var(--accent);
+}
+
+.profile span 
+{
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.post p 
+{
+    color: var(--text);
+    margin: 10px 0px;
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.button-container button 
+{
+    background-color: transparent;
+    border: none;
+    margin-right: 10px;
+}
+
+.like-btn i
+{
+    color: red;
+}
+
+.button-container span 
+{
+    color: var(--accent);
+}
+
+
+
+.button-container button 
+{
+    transition: all 0.4s linear;
+    cursor: pointer;
+}
+
+.button-container button:hover 
+{
+    transform: scale(1.03);
+}
+
+.button-container 
+{
+    margin: 5px 0px;
+}
+
+.comment-form input 
+{
+    width: 300px;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--background);
+}
+
+.comment-form input:hover 
+{
+    box-shadow: 0px 0px 4px 1px var(--border);
+}
+
+.comment-form button 
+{
+    background-color: transparent;
+    color: var(--background);
+    border: none;
+    background-color: var(--accent);
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+
+.comment-form button:hover 
+{
+    background-color: var(--background);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+#profile-view 
+{
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+#profile-view > .profile 
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#profile-view > .profile h1 
+{
+    font-family: "Be Vietname Pro", sans-serif;
+}
+
+#profile-view > .profile button,
+#profile-view > .profile img
+{
+    width: 100px;
+    height: 100px;
+}
+
+#profile-view > .profile img 
+{
+    object-fit: cover;
+    object-position: center;
+}
+
+
+.follow-container 
+{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 20px 0px;
+}
+
+.follow-container div 
+{
+    background-color: var(--accent);
+    color: var(--background);
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.toggle-follow-btn 
+{   
+    display: block;
+    margin: 20px auto;
+    width: 100px;
+    height: 30px;
+    border: none;
+    background-color: var(--accent);
+    color: var(--background);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    cursor: pointer;
+}
+
+.toggle-follow-btn:hover 
+{
+    border: 1px solid var(--accent);
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.pagination 
+{
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.pagination button 
+{
+    border: none;
+    color: var(--background);
+    background-color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.4s linear;
+}
+
+.pagination button:hover 
+{
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+
+.edit 
+{
+    cursor: pointer;
+    padding: 5px 10px;
+    border: none;
+    background-color: var(--accent);
+    color: var(--background);
+    transition: all 0.4s linear;
+    border-radius:5px;
+    margin: 5px 0px;
+}
+
+.edit:hover 
+{
+    border: 1px solid var(--accent);
+    background-color: var(--background);
+    color: var(--text);
+}
+
+#edit-view 
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    margin: 0px auto;
+}
+
+#edit-view form 
+{
+    display: flex;
+    flex-flow: column;
+    align-items: flex-start;
+}
+#edit-view form textarea 
+{
+    width: 100%;
+    resize: vertical;
+    outline: none;
+    border: 1px solid var(--border);
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+#edit-view form textarea:focus 
+{
+    box-shadow: 0px 0px 3px 1px var(--border);
+}
+
+#edit-view form div 
+{
+    display: flex;
+    gap: 10px;
+}
+
+#edit-view form button 
+{
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.4s linear;
+}
+
+#edit-view .save-btn 
+{
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+#edit-view .save-btn:hover 
+{
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--accent);
+}
+
+#edit-view .discard-btn 
+{
+    background-color: red;
+    color: var(--background);
+}
+
+#edit-view .discard-btn:hover 
+{
+    border: 1px solid red;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.comment 
+{
+    font-size: smaller;
+    margin-top: 5px;
+}
+
+.comment .profile 
+{
+    display: flex;
+    gap: 5px;
+    margin: 2px 0px;
+}
+
+.comment .profile img 
+{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.comment h4 
+{
+    font-size: 10px;
+}
+
+.comment p 
+{
+    margin: 2px 0px;
+    font-size: 12px;
+}
+
+.comment button 
+{
+    color: red;
+    border: none;
+    background-color: none;
+    cursor: pointer;
+}
+
+.comment-container 
+{
+    display: none;
+}
+
+.comment-container.show 
+{
+    display: block;
+}
+
+.back-btn 
+{
+    display: block;
+    cursor: pointer;
+    color: var(--accent);
+    background-color: transparent;
+    border: none;
+    font-size: xx-large;
+}
+
+#follow-view 
+{
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+@media screen and (min-width: 700px) {
+    #header .header-menu-container
+    {
+        position: relative;
+        width: auto;
+        display: flex;
+        gap: 20px;
+    }
+
+    #header .header-menu-container .header-navigation ul
+    {
+        display: flex;
+        flex-flow: row;
+        gap: 15px;
+    }
+
+    #header .menu-bar 
+    {
+        display: none;
+    }
+
+    .header-auth-navigation ul 
+    {
+        display: flex;
+        gap: 15px;
+    }
+}
